@@ -1,5 +1,13 @@
 # Changelog
 
+### v1.10.20 (2026-12-11)
+
+**Bug fixes**:
+
+- \[PATCH] fix: support docker healthcheck unix socket (● [374fb4c](https://github.com/zerocluster/node/commit/374fb4c); 👬 zdm)
+
+Compare with the previous release: [v1.10.19...v1.10.20](https://github.com/zerocluster/node/compare/v1.10.19...v1.10.20)
+
 ### v1.10.19 (2026-11-08)
 
 **Bug fixes:**
