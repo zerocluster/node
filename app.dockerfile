@@ -14,10 +14,11 @@ ONBUILD USER root
 ONBUILD WORKDIR /var/local/package
 ONBUILD ADD . /var/local/package
 
+ONBUILD ENV DOCKER_HEALTHCHECK_SOCKET=/var/run/docker-healthcheck.socket
 ONBUILD HEALTHCHECK \
     --interval=30s \
     --timeout=10s \
     --start-period=60s \
     --start-interval=5s \
     --retries=3 \
-    CMD curl -fsS "http://127.0.0.1:82/"
+    CMD [[ -z "$DOCKER_HEALTHCHECK_SOCKET" ]] || curl -fsS --unix-socket "$DOCKER_HEALTHCHECK_SOCKET" "http://localhost/"
